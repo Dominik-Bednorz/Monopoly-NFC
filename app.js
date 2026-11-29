@@ -369,8 +369,8 @@ function handlePlayerSelection_Ereigniskarte(selectedPlayerId) {
     QuestionPOPUP_welcher_player.remove();
 };
 
-function refresh_main() {
-    if (freie_Felder === 0) {
+async function refresh_main() {
+    if (freie_Felder === 0 || beigetreteneSpieler.size === 1) {
         refresh_main_win();
         return;
     };
@@ -381,8 +381,9 @@ function refresh_main() {
         bankdiv_text += `${gameState.get(id).name}: ${gameState.get(id).geld}€\n`;
 
         if (gameState.get(id).geld < 0) {
-            broke(id);
             debug(gameState.get(id).name + " ist pleite!");
+            await broke(id);
+            return;
         };
     };
 
@@ -396,7 +397,7 @@ async function broke(brokeguyID, force_Aufgeben = false) {
     brokeguyID_global = brokeguyID;
     let schon_gezahlt = 0;
 
-    if (getGesamtVermoegen(brokeguyID, true) > Math.abs(gameState.get(brokeguyID).geld) || force_Aufgeben) {
+    if (getGesamtVermoegen(brokeguyID, true) > Math.abs(gameState.get(brokeguyID).geld) && !force_Aufgeben) {
         // Spieler hat genug Grundstücksgeld, um seine Schulden zu begleichen
         debug(gameState.get(brokeguyID).name + " hat genug Grundstücksgeld (" + getGesamtVermoegen(brokeguyID, true) + "€), um seine Schulden zu begleichen. (" + Math.abs(gameState.get(brokeguyID).geld) + "€)");
 
@@ -410,28 +411,41 @@ async function broke(brokeguyID, force_Aufgeben = false) {
             const brokeguy = gameState.get(brokeguyID);
             const index = gameState.get(brokeguyID).grundstuecke.indexOf(feldId);
 
-            if (index !== -1) {
-                gameState.get(brokeguyID).colorIDs.splice(index, 1);
+            if (!gameState.get(brokeguyID).grundstuecke.includes(feldId)) {
+                debug("Feld nicht im Besitz")
+                continue;
             }
-            gameState.get(brokeguyID).grundstuecke = gameState.get(brokeguyID).grundstuecke.filter(id => id !== feldId);
+
+            debug(gameState.get(brokeguyID).name + " hat " + feld.name + " verkauft für " + feld.preis + "€");
+
+            if (index !== -1) {
+                brokeguy.colorIDs.splice(index, 1);
+            }
+            brokeguy.grundstuecke = brokeguy.grundstuecke.filter(id => id !== feldId);
+            schon_gezahlt += Number(feld.preis);
 
             document.getElementById("broke-popup-counter").innerText = schon_gezahlt + "€ von " + Math.abs(gameState.get(brokeguyID).geld) + "€ bezahlt";
         };
 
+        debug(gameState.get(brokeguyID).name + " hat seine Schulden beglichen.; und hat zuviel bezahlt: " + (schon_gezahlt - Math.abs(gameState.get(brokeguyID).geld)) + "€");
+        gameState.get(brokeguyID).geld += schon_gezahlt;
     }
 
     else {
         // Spieler hat nicht genug Grundstücksgeld, um seine Schulden zu begleichen
-        debug(gameState.get(brokeguyID).name + " hat nicht genug Grundstücksgeld (" + getGesamtVermoegen(brokeguyID, true) + "€), um seine Schulden zu begleichen oder hat augegeben.");
+        debug(gameState.get(brokeguyID).name + " hat nicht genug Grundstücksgeld (" + getGesamtVermoegen(brokeguyID, true) + "€), um seine Schulden zu begleichen oder hat augegeben. (" + Math.abs(gameState.get(brokeguyID).geld) + "€)");
         debug(gameState.get(brokeguyID)?.name + " wurde aus dem Spiel entfernt.");
         beigetreteneSpieler.delete(brokeguyID);
         gameState.delete(brokeguyID);
     }
 
-    gameMode = "waiting_for_next_action";
+    brokePOPUP_ausblenden();
     refresh_main();
 };
-
+function brokePOPUP_ausblenden() {
+    document.getElementById("broke-popup").classList.add("invisible");
+    gameMode = "waiting_for_next_action";
+};
 
 
 function refresh_main_win() {
