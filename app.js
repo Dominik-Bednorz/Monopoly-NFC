@@ -397,7 +397,7 @@ async function broke(brokeguyID, force_Aufgeben = false) {
     brokeguyID_global = brokeguyID;
     let schon_gezahlt = 0;
 
-    if (getGesamtVermoegen(brokeguyID, true) > Math.abs(gameState.get(brokeguyID).geld) && !force_Aufgeben) {
+    if (getGesamtVermoegen(brokeguyID, true) >= Math.abs(gameState.get(brokeguyID).geld) && !force_Aufgeben) {
         // Spieler hat genug Grundstücksgeld, um seine Schulden zu begleichen
         debug(gameState.get(brokeguyID).name + " hat genug Grundstücksgeld (" + getGesamtVermoegen(brokeguyID, true) + "€), um seine Schulden zu begleichen. (" + Math.abs(gameState.get(brokeguyID).geld) + "€)");
 
