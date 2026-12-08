@@ -74,16 +74,17 @@ function handle_NFC_inject_input(predefinedNFCID) {
 
             case "waiting_for_payment":
                 if (typ === "Spieler") {
+                    feldINFO_popup_ausblenden();
                     pay(nfcID);
-                    feldINFO_ausblenden();
 
                 }
                 break;
             case "waiting_for_Ereignis_interaction":
                 if (typ === "Spieler") {
                     debug("Ereigniskarte wird ausgeführt: " + nfcID);
+                    EreigniskarteINFO_popup_ausblenden();
+                    gameMode = "waiting_for_next_action";
                     Ereignis_ausführen(nfcID);
-                    EreigniskarteINFO_ausblenden();
                 }
                 break;
             case "buttonMode":

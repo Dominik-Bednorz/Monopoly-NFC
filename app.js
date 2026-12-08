@@ -106,16 +106,16 @@ startgame.addEventListener("click", async () => {
 
             case "waiting_for_payment":
                 if (typ === "Spieler") {
+                    feldINFO_popup_ausblenden();
                     pay(nfcID);
-                    feldINFO_ausblenden();
-
                 }
                 break;
             case "waiting_for_Ereignis_interaction":
                 if (typ === "Spieler") {
                     debug("Ereigniskarte wird ausgeführt: " + nfcID);
+                    EreigniskarteINFO_popup_ausblenden();
+                    gameMode = "waiting_for_next_action";
                     Ereignis_ausführen(nfcID);
-                    EreigniskarteINFO_ausblenden();
                 }
                 break;
             case "buttonMode":
@@ -199,13 +199,17 @@ function feldINFO(id) {
 
 };
 function feldINFO_ausblenden() {
-    document.getElementById("feldINFO-popup").classList.add("invisible");
+    feldINFO_popup_ausblenden();
     gameMode = "waiting_for_next_action";
+};
+function feldINFO_popup_ausblenden() {
+    document.getElementById("feldINFO-popup").classList.add("invisible");
 };
 
 debug("Freie Felder: " + freie_Felder);
 
 function pay(playerId) {
+    gameMode = "waiting_for_next_action";
 
     const player = gameState.get(playerId);
     const field = data[aktuelle_id];
@@ -292,8 +296,11 @@ function EreigniskarteINFO(id) {
 };
 
 function EreigniskarteINFO_ausblenden() {
-    document.getElementById("EreigniskarteINFO-popup").classList.add("invisible");
+    EreigniskarteINFO_popup_ausblenden();
     gameMode = "waiting_for_next_action";
+};
+function EreigniskarteINFO_popup_ausblenden() {
+    document.getElementById("EreigniskarteINFO-popup").classList.add("invisible");
 };
 
 const QuestionPOPUP_welcher_player = document.createElement("div");
@@ -369,7 +376,7 @@ function handlePlayerSelection_Ereigniskarte(selectedPlayerId) {
     QuestionPOPUP_welcher_player.remove();
 };
 
-async function refresh_main() {
+function refresh_main() {
     if (freie_Felder === 0 || beigetreteneSpieler.size === 1) {
         refresh_main_win();
         return;
@@ -382,19 +389,16 @@ async function refresh_main() {
 
         if (gameState.get(id).geld < 0) {
             debug(gameState.get(id).name + " ist pleite!");
-            await broke(id);
-            return;
+            broke(id);
         };
     };
 
     bankdiv.innerText = bankdiv_text;
 };
 
-let brokeguyID_global = null;
 async function broke(brokeguyID, force_Aufgeben = false) {
     gameMode = "buttonMode";
 
-    brokeguyID_global = brokeguyID;
     let schon_gezahlt = 0;
 
     if (getGesamtVermoegen(brokeguyID, true) >= Math.abs(gameState.get(brokeguyID).geld) && !force_Aufgeben) {
@@ -486,6 +490,7 @@ function getGesamtVermoegen(id, felder_only = false) {
 let idTransmitter = null;
 
 function getPlayer_or_Field() {
+    gameMode = "buttonMode";
     return new Promise((resolve) => {
         idTransmitter = resolve;
     });
@@ -603,7 +608,7 @@ async function Auktion_button() {
     if (owner !== null || data[fieldId]?.typ !== "Feld") {
         debug("Ungültiges Feld, kein Feld gefunden oder Feld bereits in Besitzt.");
         playSound("error");
-        AuktionPOPUP_ausblenden();
+        AuktionPOPUP_abbrechen();
         return;
     };
 
@@ -622,11 +627,13 @@ async function Auktion_button() {
 };
 function AuktionPOPUP_ausblenden() {
     document.getElementById("Auktion-popup").classList.add("invisible");
-    gameMode = "waiting_for_next_action";
-
     document.getElementById("Auktion-titel").innerText = "Warte auf Feld...";
     document.getElementById("Auktion-text").innerText = "Scanne ein Feld ein um die Aktion zu starten";
     document.getElementById("Auktion-popup-button-starten").disabled = true;
+};
+function AuktionPOPUP_abbrechen() {
+    AuktionPOPUP_ausblenden();
+    gameMode = "waiting_for_next_action";
 };
 
 let preis_bei_Auktion = 0;
@@ -687,20 +694,23 @@ async function Auktion_beendet(fieldId, field, preis_bei_Auktion) {
 
     playSound("buy");
     debug(player.name + " hat bei einer Auktion " + field.name + " für " + preis_bei_Auktion + " € gekauft");
+    gameMode = "waiting_for_next_action";
     refresh_main();
 
-    gameMode = "waiting_for_next_action";
     document.getElementById("Auktion-beendet-popup").classList.add("invisible");
 };
 
 function Auktion_starten_AUSBLENDEN() {
     document.getElementById("Auktionzähler-popup").classList.add("invisible");
-    gameMode = "waiting_for_next_action"
 
     auktionTimer = 5;
     preis_bei_Auktion = 0;
     clearInterval(auktionInterval);
 
+};
+function Auktion_starten_abbrechen() {
+    Auktion_starten_AUSBLENDEN();
+    gameMode = "waiting_for_next_action";
 };
 
 async function Tausch_button() {
