@@ -379,7 +379,7 @@ function handlePlayerSelection_Ereigniskarte(selectedPlayerId) {
     QuestionPOPUP_welcher_player.remove();
 };
 
-function refresh_main() {
+async function refresh_main() {
     if (freie_Felder === 0 || beigetreteneSpieler.size === 1) {
         refresh_main_win();
         return;
@@ -392,7 +392,8 @@ function refresh_main() {
 
         if (gameState.get(id).geld < 0) {
             debug(gameState.get(id).name + " ist pleite!");
-            broke(id);
+            await broke(id);
+            return;
         };
     };
 
@@ -400,7 +401,6 @@ function refresh_main() {
 };
 
 async function broke(brokeguyID, force_Aufgeben = false) {
-    playSound("broke");
     gameMode = "buttonMode";
 
     let schon_gezahlt = 0;
@@ -445,6 +445,9 @@ async function broke(brokeguyID, force_Aufgeben = false) {
         debug(gameState.get(brokeguyID)?.name + " wurde aus dem Spiel entfernt.");
         beigetreteneSpieler.delete(brokeguyID);
         gameState.delete(brokeguyID);
+        if (!(beigetreteneSpieler.size === 1)) {
+            playSound("skill_issue");
+        }
     }
 
     brokePOPUP_ausblenden();
@@ -825,6 +828,7 @@ const sounds = {
     broke: new Audio("./sounds/broke.mp3"),
     scan: new Audio("./sounds/scan.mp3"),
     coin_auto: new Audio("./sounds/coin_auto.mp3"),
+    skill_issue: new Audio("./sounds/skill_issue.mp3")
 };
 
 function playSound(soundName) {
