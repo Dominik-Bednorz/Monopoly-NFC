@@ -24,7 +24,6 @@ function handle_NFC_inject_input(predefinedNFCID) {
         }
 
         debug(nfcID + " (von PC debug)");
-        playSound("scan");
         debug("typ:" + data[nfcID]?.typ)
 
         const typ = data[nfcID]?.typ;
@@ -50,10 +49,12 @@ function handle_NFC_inject_input(predefinedNFCID) {
                     playSound("error");
                 }
                 if (typ === "Feld") {
+                    playSound("scan");
                     feldINFO(nfcID);
                     debug("Feld ist: " + nfcID);
                 }
                 if (typ === "Ereigniskarte") {
+                    playSound("scan");
                     EreigniskarteINFO(nfcID);
                     debug("Ereigniskarte ist: " + nfcID);
                 }

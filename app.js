@@ -56,7 +56,6 @@ startgame.addEventListener("click", async () => {
         nfcID = Number(new TextDecoder().decode(record.data));
 
         debug(nfcID);
-        playSound("scan");
         debug("typ:" + data[nfcID]?.typ)
 
         const typ = data[nfcID]?.typ;
@@ -82,10 +81,12 @@ startgame.addEventListener("click", async () => {
                     playSound("error");
                 }
                 if (typ === "Feld") {
+                    playSound("scan");
                     feldINFO(nfcID);
                     debug("Feld ist: " + nfcID);
                 }
                 if (typ === "Ereigniskarte") {
+                    playSound("scan");
                     EreigniskarteINFO(nfcID);
                     debug("Ereigniskarte ist: " + nfcID);
                 }
