@@ -56,6 +56,7 @@ startgame.addEventListener("click", async () => {
         nfcID = Number(new TextDecoder().decode(record.data));
 
         debug(nfcID);
+        playSound("scan");
         debug("typ:" + data[nfcID]?.typ)
 
         const typ = data[nfcID]?.typ;
@@ -90,6 +91,7 @@ startgame.addEventListener("click", async () => {
                 }
                 if (typ === "Spezialkarte_Auto") {
                     if (beigetreteneSpieler.has(4)) {
+                        playSound("coin_auto");
                         document.getElementById("main").appendChild(Spezialkarten_AutoPOPUP);
                         Spezialkarten_AutoPOPUP.innerHTML = `
                         <h2>Hast du 6 gewürfelt?</h2>
@@ -397,6 +399,7 @@ function refresh_main() {
 };
 
 async function broke(brokeguyID, force_Aufgeben = false) {
+    playSound("broke");
     gameMode = "buttonMode";
 
     let schon_gezahlt = 0;
@@ -818,6 +821,9 @@ const sounds = {
     win: new Audio("./sounds/win.mp3"),
     fliegen: new Audio("./sounds/fliegen.wav"),
     button_ui: new Audio("./sounds/button_ui.mp3"),
+    broke: new Audio("./sounds/broke.mp3"),
+    scan: new Audio("./sounds/scan.mp3"),
+    coin_auto: new Audio("./sounds/coin_auto.mp3"),
 };
 
 function playSound(soundName) {

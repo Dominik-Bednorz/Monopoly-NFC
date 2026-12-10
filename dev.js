@@ -24,6 +24,7 @@ function handle_NFC_inject_input(predefinedNFCID) {
         }
 
         debug(nfcID + " (von PC debug)");
+        playSound("scan");
         debug("typ:" + data[nfcID]?.typ)
 
         const typ = data[nfcID]?.typ;
@@ -57,6 +58,7 @@ function handle_NFC_inject_input(predefinedNFCID) {
                     debug("Ereigniskarte ist: " + nfcID);
                 }
                 if (typ === "Spezialkarte_Auto") {
+                    playSound("coin_auto");
                     if (beigetreteneSpieler.has(4)) {
                     document.getElementById("main").appendChild(Spezialkarten_AutoPOPUP);
                     Spezialkarten_AutoPOPUP.innerHTML = `
