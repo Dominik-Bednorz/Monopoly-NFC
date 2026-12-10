@@ -408,6 +408,7 @@ async function broke(brokeguyID, force_Aufgeben = false) {
     if (getGesamtVermoegen(brokeguyID, true) >= Math.abs(gameState.get(brokeguyID).geld) && !force_Aufgeben) {
         // Spieler hat genug Grundstücksgeld, um seine Schulden zu begleichen
         debug(gameState.get(brokeguyID).name + " hat genug Grundstücksgeld (" + getGesamtVermoegen(brokeguyID, true) + "€), um seine Schulden zu begleichen. (" + Math.abs(gameState.get(brokeguyID).geld) + "€)");
+        playSound("broke");
 
         document.getElementById("broke-popup-titel").innerText = gameState.get(brokeguyID).name + " ist pleite!";
         document.getElementById("broke-popup-counter").innerText = schon_gezahlt + "€ von " + Math.abs(gameState.get(brokeguyID).geld) + "€ bezahlt";
