@@ -1,13 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Monopoly</title>
     <link rel="stylesheet" href="style_old.css">
+    <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
 </head>
+
 <body>
+    <div class="header">
+        <div class="logo">
+            <img src="favicon.ico" alt="">
+            <p>MONOPOLY NFC</p>
+        </div>
+
+        <div class="nfc-status">
+            Warte auf NFC...
+        </div>
+    </div>
+
     <div id="startgamescreen">
         <button id="playbutton">Spiel starten</button>
         <button id="playbutton_console">Spiel starten mit Console</button>
@@ -22,6 +36,7 @@
 
     </div>
     <br>
+
     <div id="main">
 
         <div id="lobby">
@@ -31,7 +46,7 @@
             <p class="blinken" id="3">Flugzeug</p>
             <p class="blinken" id="4">Auto</p>
         </div>
-        
+
         <div id="feldINFO-popup" class="invisible">
             <h2 id="feldINFO-popup-title"></h2>
             <p id="feldINFO-popup-preis"></p>
@@ -71,7 +86,8 @@
                 <button id="Auktionzähler-button-100" onclick="höher_bieten(100);">+100 €</button>
             </div>
 
-            <button id="Auktionzähler-button-abbrechen" onclick="Auktion_starten_abbrechen();">Auktion abbrechen</button>
+            <button id="Auktionzähler-button-abbrechen" onclick="Auktion_starten_abbrechen();">Auktion
+                abbrechen</button>
         </div>
 
         <div id="Auktion-beendet-popup" class="invisible">
@@ -126,10 +142,11 @@
     </div>
 
     <div class="debug invisible" id="debug">
-    <p>Console:</p>
-    <br>
+        <p>Console:</p>
+        <br>
     </div>
 
     <script src="app.js"></script>
 </body>
+
 </html>
