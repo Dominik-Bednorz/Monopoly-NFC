@@ -23,6 +23,9 @@ function handle_NFC_inject_input(predefinedNFCID) {
             nfcID = String(predefinedNFCID); // Replace with actual predefined NFC ID if available
         }
 
+        const Event_nfc_scan = new CustomEvent("nfc-scan", { emuliert : true });
+        document.dispatchEvent(Event_nfc_scan);
+
         debug(nfcID + " (von PC debug)");
         debug("typ:" + data[nfcID]?.typ)
 

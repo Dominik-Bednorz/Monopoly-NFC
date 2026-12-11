@@ -52,6 +52,9 @@ startgame.addEventListener("click", async () => {
     await ndef.scan();
 
     ndef.onreading = ({ message }) => {
+        const Event_nfc_scan = new CustomEvent("nfc-scan", { emuliert : false });
+        document.dispatchEvent(Event_nfc_scan);
+
         const record = message.records[0];
         nfcID = Number(new TextDecoder().decode(record.data));
 

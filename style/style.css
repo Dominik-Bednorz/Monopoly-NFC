@@ -1,9 +1,13 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
+:root {
+    --nfc-color: #65B864;
+    --nfc-bg: rgba(0, 0, 0, 0.15);
+}
 
 body {
     font-family: 'Inter', sans-serif;
-    margin: 5px;
+    margin: 3px;
 }
 
 .header {
@@ -14,7 +18,6 @@ body {
     padding: 5px 10px;
     margin-bottom: 10px;
     border-radius: 20px 20px 0px 0px;
-    
 }
 
 .logo {
@@ -38,10 +41,14 @@ body {
     gap: 10px;
 
     padding: 12px 18px 12px 18px;
+
+    border: 1px solid var(--nfc-color);
     border-radius: 12px;
 
-    background-color: rgba(0, 0, 0, 0.15);
+    background-color: var(--nfc-bg);
     color: white;
+
+    font-size: rem;
 }
 
 .nfc-dot {
@@ -49,5 +56,9 @@ body {
     height: 10px;
     border-radius: 50%;
 
-    background-color: gray;
+    background-color: var(--nfc-color);
+}
+
+.nfc-text {
+    min-width: 13ch;
 }
