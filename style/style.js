@@ -40,8 +40,7 @@ function paint_NFC_indicator(status) {
             document.getElementById("nfc-text").innerText = "Inject…";
             
             indicatorTimeout = setTimeout(() => {
-                document.documentElement.style.setProperty("--nfc-color", "#94A3B8");
-                document.getElementById("nfc-text").innerText = "Warte…";
+                check_NFC_support();
             }, 200);
             break;
 
@@ -50,8 +49,7 @@ function paint_NFC_indicator(status) {
             document.getElementById("nfc-text").innerText = "Scan…";
             
             indicatorTimeout = setTimeout(() => {
-                document.documentElement.style.setProperty("--nfc-color", "#94A3B8");
-                document.getElementById("nfc-text").innerText = "Warte…";
+                check_NFC_support();
             }, 200);
             break;
     }
