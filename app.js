@@ -27,7 +27,7 @@ if ("NDEFReader" in window) {
 }
 else {
     debug("NFC wird nicht untersützt - dev tools werden eingelesen");
-    document.body.appendChild(document.createElement("script")).src = "dev.js";
+    document.body.appendChild(document.createElement("script")).src = "js/dev.js";
 } //Element das NFC ließt, nur wenn der Browser NFC unterstützt, ansonsten dev tools
 
 let nfcID = ""; //Varibale für das Auslesen der Tags
@@ -147,7 +147,7 @@ startgame.addEventListener("click", async () => {
     };
 });
 
-const beigetreteneSpieler = new Set();
+let beigetreteneSpieler = new Set();
 const lobbyFertig = document.createElement("button");
 lobbyFertig.id = "lobbyFertig_button";
 
@@ -169,7 +169,7 @@ function invite_Players(id) {
     return data[id]?.name + " ist beigetreten";
 };
 
-const gameState = new Map();
+let gameState = new Map();
 const bankdiv = document.createElement("div");
 let bankdiv_text = "";
 

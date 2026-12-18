@@ -25,6 +25,7 @@
 
     <div id="startgamescreen">
         <button id="playbutton">Spiel starten</button>
+        <button id="recall_game_button" disabled onclick="load_from_localStorage()">Spiel wiederherstellen</button>
         <button id="playbutton_console">Spiel starten mit Console</button>
         <button id="playbutton_NFC_inject">Spiel starten mit NFC Inject</button>
     </div>
@@ -149,6 +150,7 @@
 
     <script src="app.js"></script>
     <script src="/style/style.js"></script>
+    <script src="js/recall.js"></script>
 </body>
 
 </html>
