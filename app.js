@@ -170,7 +170,7 @@ function invite_Players(id) {
 };
 
 let gameState = new Map();
-const bankdiv = document.createElement("div");
+const bankdiv = document.getElementById("bankdiv");
 let bankdiv_text = "";
 
 lobbyFertig.addEventListener("click", () => {
@@ -189,7 +189,6 @@ lobbyFertig.addEventListener("click", () => {
     };
 
     refresh_main();
-    document.getElementById("main").appendChild(bankdiv);
     document.getElementById("player-buttons").classList.remove("invisible");
 });
 
@@ -401,6 +400,8 @@ async function refresh_main() {
     };
 
     bankdiv.innerText = bankdiv_text;
+
+    save_to_localStorage();
 };
 
 async function broke(brokeguyID, force_Aufgeben = false) {

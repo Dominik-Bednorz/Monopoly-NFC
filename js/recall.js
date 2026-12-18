@@ -15,4 +15,7 @@ function load_from_localStorage() {
     beigetreteneSpieler = new Set(JSON.parse(localStorage.getItem("beigetreteneSpieler_storage")));
     gameState = new Map(JSON.parse(localStorage.getItem("gameState")));
     refresh_main();
+    document.getElementById("lobby").classList.add("invisible");
+    document.getElementById("player-buttons").classList.remove("invisible");
+    gameMode = "waiting_for_next_action";
 }
