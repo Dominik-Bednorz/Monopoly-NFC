@@ -27,7 +27,7 @@ if ("NDEFReader" in window) {
 }
 else {
     debug("NFC wird nicht untersützt - dev tools werden eingelesen");
-    document.body.appendChild(document.createElement("script")).src = "dev.js";
+    document.body.appendChild(document.createElement("script")).src = "js/dev.js";
 } //Element das NFC ließt, nur wenn der Browser NFC unterstützt, ansonsten dev tools
 
 let nfcID = ""; //Varibale für das Auslesen der Tags
@@ -52,6 +52,9 @@ startgame.addEventListener("click", async () => {
     await ndef.scan();
 
     ndef.onreading = ({ message }) => {
+        const Event_nfc_scan = new CustomEvent("nfc-scan", { emuliert : false });
+        document.dispatchEvent(Event_nfc_scan);
+
         const record = message.records[0];
         nfcID = Number(new TextDecoder().decode(record.data));
 
@@ -144,7 +147,7 @@ startgame.addEventListener("click", async () => {
     };
 });
 
-const beigetreteneSpieler = new Set();
+let beigetreteneSpieler = new Set();
 const lobbyFertig = document.createElement("button");
 lobbyFertig.id = "lobbyFertig_button";
 
@@ -166,8 +169,8 @@ function invite_Players(id) {
     return data[id]?.name + " ist beigetreten";
 };
 
-const gameState = new Map();
-const bankdiv = document.createElement("div");
+let gameState = new Map();
+const bankdiv = document.getElementById("bankdiv");
 let bankdiv_text = "";
 
 lobbyFertig.addEventListener("click", () => {
@@ -186,7 +189,6 @@ lobbyFertig.addEventListener("click", () => {
     };
 
     refresh_main();
-    document.getElementById("main").appendChild(bankdiv);
     document.getElementById("player-buttons").classList.remove("invisible");
 });
 
@@ -398,6 +400,8 @@ async function refresh_main() {
     };
 
     bankdiv.innerText = bankdiv_text;
+
+    save_to_localStorage();
 };
 
 async function broke(brokeguyID, force_Aufgeben = false) {
