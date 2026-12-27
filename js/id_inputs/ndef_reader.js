@@ -7,12 +7,11 @@ document.getElementById("playbutton_console").addEventListener("click", () => {
 let ndef; //NFC Reader initialisieren
 if ("NDEFReader" in window) {
     ndef = new NDEFReader();
-    debug("NFC wird unterstützt - NEDFR Reader initialisiert");
+    debug("NFC wird unterstützt - NDEF Reader initialisiert");
 }
 else {
-    debug("NFC wird nicht untersützt - dev tools werden eingelesen");
-    document.body.appendChild(document.createElement("script")).src = "js/dev.js";
-} //Element das NFC ließt, nur wenn der Browser NFC unterstützt, ansonsten dev tools
+    debug("NFC wird nicht untersützt - NDEF Reader nicht initialisiert");
+}
 
 startgame.addEventListener("click", async () => {
     document.getElementById("startgamescreen").classList.add("invisible");
@@ -26,6 +25,6 @@ startgame.addEventListener("click", async () => {
 
         const record = message.records[0];
         nfcID = Number(new TextDecoder().decode(record.data));
-        NFC_input(nfcID, "NDEFReader");
+        NFC_input(nfcID, "NDEFReader"); //NFC ID wird an die Funktion NFC_input übergeben, die das Spiel steuert
     }
 });
