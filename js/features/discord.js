@@ -81,6 +81,7 @@ async function discord_Callback() {
 
     const tokens = await response.json();
     console.log('Access Token:', tokens.access_token);
+    discord_get_user_info(tokens.access_token);
 }
 
 discord_Callback();
