@@ -85,16 +85,18 @@ async function discord_Callback() {
 
 discord_Callback();
 
-const userResponse = await fetch(
-    'https://discord.com/api/users/@me',
-    {
-        headers: {
-            Authorization: `Bearer ${data.access_token}`
+async function discord_get_user_info(access_token) {
+    const userResponse = await fetch(
+        'https://discord.com/api/users/@me',
+        {
+            headers: {
+                Authorization: `Bearer ${data.access_token}`
+            }
         }
-    }
-);
+    );
 
-const user = await userResponse.json();
+    const user = await userResponse.json();
 
-console.log(user.username);
-console.log(user.id);
+    console.log(user.username);
+    console.log(user.id);
+}
