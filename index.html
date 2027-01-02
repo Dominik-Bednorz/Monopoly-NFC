@@ -28,6 +28,7 @@
         <button id="recall_game_button" disabled onclick="load_from_localStorage()">Spiel wiederherstellen</button>
         <button id="playbutton_console">Spiel starten mit Console</button>
         <button id="playbutton_NFC_inject">Spiel starten mit NFC Inject</button>
+        <button id="discord_login_button" onclick="discord_start_login()">Anmelden mit Discord</button>
     </div>
 
     <div id="NFC_inject" class="invisible">
@@ -151,17 +152,21 @@
         <br>
     </div>
 
-    <script src="app.js"></script>
-    <script src="dev.js"></script>
+<!--JS-->
 
-        <!--scr="js/sample.js"-->
-
+    <!--root-->
+        <!--js-->
+        <script src="js/app.js"></script>
+        <script src="js/dev.js"></script>
+            <!--features-->
             <script src="js/features/recall.js"></script>
-
-            <script src="js/id_inputs/arduino._nfc.js"></script>
+            <script src="js/features/discord.js"></script>
+            
+            <!--id_inputs-->
+            <script src="js/id_inputs/arduino_nfc.js"></script>
             <script src="js/id_inputs/ndef_reader.js"></script>
             <script src="js/id_inputs/nfc_inject.js"></script>
-        
+        <!--style-->
         <script src="/style/style.js"></script>
 </body>
 

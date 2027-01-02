@@ -267,7 +267,7 @@ function EreigniskarteINFO(id) {
 
     document.getElementById("EreigniskarteINFO-popup-title").innerText = data[id]?.titel;
     document.getElementById("EreigniskarteINFO-popup-beschreibung").innerText = data[id]?.beschreibung;
-    aktuelle_id = id;
+    aktuelle_id = Number(id);
     gameMode = "waiting_for_Ereignis_interaction"
 };
 
@@ -284,7 +284,6 @@ function Ereignis_ausführen(id) {
     const player = gameState.get(id);
     const ereignis = data[aktuelle_id];
     const alleSpieler_außer_der_der_dran_ist = Array.from(beigetreteneSpieler).filter(id => gameState.get(id).name !== player.name);
-
     if (!player) return;
 
     if (player.name === "Safe") {
@@ -346,7 +345,7 @@ function Ereignis_ausführen(id) {
 };
 
 function handlePlayerSelection_Ereigniskarte(selectedPlayerId) {
-    const selectedPlayer = gameState.get(selectedPlayerId);
+    const selectedPlayer = gameState.get(String(selectedPlayerId));
     selectedPlayer.geld += 50;
     refresh_main();
     QuestionPOPUP_welcher_player.remove();
